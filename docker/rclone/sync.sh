@@ -148,6 +148,39 @@ run_bisync() {
     fi
     # --- FIN FOTOS 2 --
 
+    # --- FOTOS 3 (ONEDRIVE3) ---
+    FLAG_FOTOS3="$CACHE_DIR/fotos3_initialized.flag"
+    
+    if [ ! -f "$FLAG_FOTOS3" ]; then
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] Primera ejecucion - resync completo..."
+        clear_bisync_locks
+        rclone bisync /data/fotos3 "onedrive3:/fotos" \
+            --resync \
+            --cache-dir "$CACHE_DIR" \
+            --config "$RCLONE_CONF" \
+            --verbose \
+        && touch "$FLAG_FOTOS3" \
+        || echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] ERROR en resync inicial"
+    else
+        echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] Ejecutando bisync normal..."
+        clear_bisync_locks
+        rclone bisync /data/fotos3 "onedrive3:/fotos" \
+            --cache-dir "$CACHE_DIR" \
+            --config "$RCLONE_CONF" \
+            --verbose \
+        || {
+            echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] Error - ejecutando resync de recuperacion..."
+            rm -f "$FLAG_FOTOS3"
+            rclone bisync /data/fotos3 "onedrive3:/fotos" \
+                --resync \
+                --cache-dir "$CACHE_DIR" \
+                --config "$RCLONE_CONF" \
+                --verbose \
+            && touch "$FLAG_FOTOS3"
+        }
+    fi
+    # --- FIN FOTOS 3 --
+
 
     # --- CALIBRE BIBLIOTECA ---
     FLAG_CALIBRE="$CACHE_DIR/calibre_initialized.flag"
