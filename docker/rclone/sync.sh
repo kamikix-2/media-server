@@ -154,7 +154,7 @@ run_bisync() {
     if [ ! -f "$FLAG_FOTOS3" ]; then
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] Primera ejecucion - resync completo..."
         clear_bisync_locks
-        rclone bisync /data/fotos3 "onedrive3:/fotos" \
+        rclone bisync /data/fotos3 "onedrive3:/Pictures" \
             --resync \
             --cache-dir "$CACHE_DIR" \
             --config "$RCLONE_CONF" \
@@ -164,14 +164,14 @@ run_bisync() {
     else
         echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] Ejecutando bisync normal..."
         clear_bisync_locks
-        rclone bisync /data/fotos3 "onedrive3:/fotos" \
+        rclone bisync /data/fotos3 "onedrive3:/Pictures" \
             --cache-dir "$CACHE_DIR" \
             --config "$RCLONE_CONF" \
             --verbose \
         || {
             echo "[$(date '+%Y-%m-%d %H:%M:%S')] [Fotos3] Error - ejecutando resync de recuperacion..."
             rm -f "$FLAG_FOTOS3"
-            rclone bisync /data/fotos3 "onedrive3:/fotos" \
+            rclone bisync /data/fotos3 "onedrive3:/Pictures" \
                 --resync \
                 --cache-dir "$CACHE_DIR" \
                 --config "$RCLONE_CONF" \
