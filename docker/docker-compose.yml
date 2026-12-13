@@ -188,6 +188,7 @@ services:
       - /opt/immich/upload:/usr/src/app/upload
       - ${FOTOS_DIR}:/fotos
       - ${FOTOS_2_DIR}:/fotos2
+      - ${FOTOS_3_DIR}:/fotos3
       - /etc/localtime:/etc/localtime:ro
     environment:
       - DB_HOSTNAME=immich-postgres
