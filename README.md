@@ -213,10 +213,10 @@ Externos (HTTPS por SWAG, segun proxy-confs):
 Archivo: [docker/.env](docker/.env)
 
 - `TZ`: zona horaria.
-- `PUID` / `PGID`: uid/gid usados por contenedores linuxserver.
+- `PUID` / `PGID`: uid/gid usados por rclone y contenedores linuxserver.
 - `RCLONE_CONFIG_DIR`: ubicacion de `rclone.conf` en el host.
 - `SYNC_INTERVAL`: intervalo de sincronizacion en segundos.
-- `PELIS_DIR`, `MUSICA_DIR`, `FOTOS_DIR`, `CALIBRE_DIR`: rutas locales de contenido.
+- `PELIS_DIR`, `MUSICA_DIR`, `FOTOS_DIR`, `FOTOS_2_DIR`, `FOTOS_3_DIR`, `CALIBRE_DIR`: rutas locales de contenido.
 - `IMMICH_DB_PASSWORD`: password de PostgreSQL para Immich.
 - `APPS_GATEWAY_PORT`, `CV_MANAGER_PORT` y `PORTATILES_MANAGER_PORT`: puertos locales de las aplicaciones.
 - `GEMINI_API_KEY`: clave opcional para la busqueda en vivo de Portatiles Manager.
@@ -228,9 +228,11 @@ Archivo: [docker/.env](docker/.env)
 Script: [docker/rclone/sync.sh](docker/rclone/sync.sh)
 
 Sincroniza estas rutas:
-- `/data/pelis` <-> `onedrive:/NUBE/Pelis`
+- `/data/pelis` <-> `onedrive2:/NUBE/Pelis`
 - `/data/musica` <-> `onedrive:/NUBE/Musica`
 - `/data/fotos` <-> `onedrive:/Imágenes`
+- `/data/fotos2` <-> `onedrive2:/fotos`
+- `/data/fotos3` <-> `onedrive3:/Pictures`
 - `/data/calibre` <-> `onedrive:/NUBE/Calibre Biblioteca`
 
 Comportamiento:
@@ -238,6 +240,10 @@ Comportamiento:
 - Ejecucion normal posterior: `bisync`.
 - Si falla: elimina flag y reintenta con `--resync`.
 - Estado persistente en volumen `rclone-bisync-state`.
+
+La carpeta indicada por `FOTOS_3_DIR` debe existir en el host y permitir
+lectura y escritura al UID/GID configurado para `rclone-sync`. Tras cambiar
+el montaje, recrear el contenedor con `docker compose up -d rclone-sync`.
 
 ## Seguridad y buenas practicas
 

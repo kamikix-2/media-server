@@ -104,6 +104,7 @@ services:
       - ${MUSICA_DIR}:/data/musica
       - ${FOTOS_DIR}:/data/fotos
       - ${FOTOS_2_DIR}:/data/fotos2
+      - ${FOTOS_3_DIR}:/data/fotos3
       # Estado persistente de bisync (flags de primera ejecucion + cache)
       - rclone-bisync-state:/bisync-state
     environment:
